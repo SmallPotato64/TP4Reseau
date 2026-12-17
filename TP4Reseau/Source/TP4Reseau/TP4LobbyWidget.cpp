@@ -9,6 +9,25 @@
 #include "GameFramework/GameStateBase.h"
 #include "GameFramework/PlayerState.h"
 
+void UTP4LobbyWidget::UpdateCountdownDisplay(float RemainingSeconds, bool bSynchronized)
+{
+	if (!CountdownText)
+	{
+		return;
+	}
+
+	if (!bSynchronized)
+	{
+		// Si l'horloge réseau pas encore prête, on n'affiche pas de valeur fausse
+		CountdownText->SetText(FText::FromString(TEXT("Synchronisation…")));
+		return;
+	}
+
+	// Affichage avec au moins un dixième
+	const FString Text = FString::Printf(TEXT("%.1f"), FMath::Max(0.0f, RemainingSeconds));
+	CountdownText->SetText(FText::FromString(Text));
+}
+
 void UTP4LobbyWidget::NativeConstruct()
 {
 	Super::NativeConstruct();

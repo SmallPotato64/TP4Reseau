@@ -32,4 +32,13 @@ private:
 	bool bTravelTriggered = false;
 
 	void CheckAllPlayersReady();
+	
+	// Timer serveur qui force le voyage à la fin du compte à rebours
+	FTimerHandle CountdownTravelTimerHandle;
+
+	// True dès que le premier joueur a choisi un héros
+	bool bCountdownStarted = false;
+
+	// Appelé par le timer serveur quand les 30 secondes sont écoulées
+	void OnCountdownFinished();
 };

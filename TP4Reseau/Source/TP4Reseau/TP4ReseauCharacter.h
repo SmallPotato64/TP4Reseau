@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
+#include "ServerRewindableComponent.h"
 #include "TP4ReseauCharacter.generated.h"
 
 class USpringArmComponent;
@@ -48,11 +49,33 @@ protected:
 	/** Mouse Look Input Action */
 	UPROPERTY(EditAnywhere, Category="Input")
 	UInputAction* MouseLookAction;
+	
+	// Fire Input Action
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> FireAction;
 
 public:
 
 	/** Constructor */
 	ATP4ReseauCharacter();	
+	
+	// Nombre de coups reçus, répliqué
+	UPROPERTY(ReplicatedUsing = OnRep_HitsTaken, BlueprintReadOnly, Category = "Combat")
+	int32 HitsTaken = 0;
+	
+	UFUNCTION()
+	void OnRep_HitsTaken();
+
+	// RPC serveur de confirmation de tir
+	UFUNCTION(Server, Reliable, WithValidation)
+	void ServerConfirmShot(FVector_NetQuantize TraceStart, FVector_NetQuantizeNormal TraceDir,
+						   AActor* HitActor, double ShotTime);
+
+	// Handler Enhanced Input
+	void OnFire(const FInputActionValue& Value);
+
+	// Helper : récupère l'horloge réseau via le PlayerController
+	class UNetworkClockComponent* GetNetworkClock() const;
 
 protected:
 

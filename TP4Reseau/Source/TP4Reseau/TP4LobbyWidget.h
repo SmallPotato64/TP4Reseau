@@ -23,6 +23,9 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Lobby")
 	TSubclassOf<ACharacter> QuinnHeroClass;
+	
+	UFUNCTION(BlueprintCallable, Category = "Lobby")
+	void UpdateCountdownDisplay(float RemainingSeconds, bool bSynchronized);
 
 protected:
 	virtual void NativeConstruct() override;
@@ -45,6 +48,9 @@ protected:
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> Player2HeroText;
+	
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UTextBlock> CountdownText;
 
 private:
 	UPROPERTY()
